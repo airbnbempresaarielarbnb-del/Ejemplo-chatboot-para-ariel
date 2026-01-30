@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCneumaticos - Panel de Administración</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛞</text></svg>">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <!-- Header del Admin -->
+        <header class="admin-header">
+            <div class="admin-logo">
+                <i class="fas fa-tire-pressure-warning"></i>
+                <h1>MC<span>neumaticos</span> <span class="admin-text">Admin</span></h1>
+            </div>
+            <nav class="admin-nav">
+                <a href="index.html" class="admin-nav-btn">
+                    <i class="fas fa-home"></i> Portada
+                </a>
+                <a href="chat.html" class="admin-nav-btn">
+                    <i class="fas fa-robot"></i> Chatbot
+                </a>
+                <button id="logout-admin" class="admin-nav-btn logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </nav>
+        </header>
+
+        <div class="admin-main">
+            <!-- Panel lateral -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Panel de Control</h3>
+                    <ul class="sidebar-menu">
+                        <li class="active" data-tab="questions-tab">
+                            <i class="fas fa-question-circle"></i> Preguntas y Respuestas
+                        </li>
+                        <li data-tab="analytics-tab">
+                            <i class="fas fa-chart-bar"></i> Estadísticas
+                        </li>
+                        <li data-tab="users-tab">
+                            <i class="fas fa-users"></i> Usuarios
+                        </li>
+                        <li data-tab="settings-tab">
+                            <i class="fas fa-sliders-h"></i> Configuración
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-info">
+                    <div class="info-card">
+                        <h4><i class="fas fa-database"></i> Datos del Sistema</h4>
+                        <div class="info-item">
+                            <span>Preguntas cargadas:</span>
+                            <strong id="total-questions">20</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Respuestas:</span>
+                            <strong>20</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Usuarios activos:</span>
+                            <strong id="active-users">142</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Consultas hoy:</span>
+                            <strong id="today-queries">89</strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Contenido principal -->
+            <main class="admin-content">
+                <!-- Pestaña de Preguntas y Respuestas -->
+                <div class="tab-content active" id="questions-tab">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-question-circle"></i> Gestión de Preguntas y Respuestas</h2>
+                        <p>Administra las preguntas frecuentes que el chatbot puede responder</p>
+                    </div>
+                    
+                    <!-- Formulario para agregar/editar preguntas -->
+                    <div class="form-container">
+                        <h3 id="form-title">Agregar Nueva Pregunta</h3>
+                        <form id="question-form">
+                            <div class="form-group">
+                                <label for="question-text"><i class="fas fa-question"></i> Pregunta</label>
+                                <input type="text" id="question-text" placeholder="Ej: ¿Cada cuánto debo rotar los neumáticos?" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="question-category"><i class="fas fa-tags"></i> Categoría</label>
+                                <select id="question-category" required>
+                                    <option value="">Seleccionar categoría</option>
+                                    <option value="mantenimiento">Mantenimiento</option>
+                                    <option value="precios">Precios y Marcas</option>
+                                    <option value="medidas">Medidas y Tipos</option>
+                                    <option value="seguridad">Seguridad</option>
+                                    <option value="general">General</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="answer-text"><i class="fas fa-comment-dots"></i> Respuesta</label>
+                                <textarea id="answer-text" rows="5" placeholder="Escribe la respuesta detallada para el chatbot..." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="keywords"><i class="fas fa-key"></i> Palabras clave (separadas por coma)</label>
+                                <input type="text" id="keywords" placeholder="Ej: rotación, neumáticos, kilometraje, mantenimiento">
+                                <small>Estas palabras ayudarán al chatbot a identificar la pregunta</small>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" id="save-question" class="btn-primary">
+                                    <i class="fas fa-save"></i> Guardar Pregunta
+                                </button>
+                                <button type="button" id="cancel-edit" class="btn-secondary" style="display: none;">
+                                    <i class="fas fa-times"></i> Cancelar Edición
+                                </button>
+                                <button type="button" id="load-default" class="btn-secondary">
+                                    <i class="fas fa-download"></i> Cargar Preguntas por Defecto
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Lista de preguntas existentes -->
+                    <div class="questions-list-container">
+                        <div class="list-header">
+                            <h3><i class="fas fa-list"></i> Preguntas Existentes (20)</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-questions" placeholder="Buscar preguntas...">
+                            </div>
+                        </div>
+                        
+                        <div class="questions-list" id="questions-list">
+                            <!-- Las preguntas se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Otras pestañas (simuladas) -->
+                <div class="tab-content" id="analytics-tab">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-chart-bar"></i> Estadísticas de Uso</h2>
+                        <p>Análisis del uso del chatbot por los clientes</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Módulo de Estadísticas</h3>
+                        <p>Aquí se mostrarían gráficos y estadísticas sobre el uso del chatbot, preguntas más frecuentes, horarios de mayor actividad, etc.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="users-tab">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-users"></i> Gestión de Usuarios</h2>
+                        <p>Administración de usuarios y sesiones del chatbot</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>Módulo de Usuarios</h3>
+                        <p>Aquí se gestionarían los usuarios, sesiones activas, historial de conversaciones y preferencias de los clientes.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="settings-tab">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-sliders-h"></i> Configuración del Sistema</h2>
+                        <p>Ajustes generales del chatbot y personalización</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Módulo de Configuración</h3>
+                        <p>Aquí se configurarían aspectos como el nombre del chatbot, colores, respuestas automáticas, horarios de atención, etc.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <footer class="admin-footer">
+            <p>MCneumaticos Admin Panel &copy; 2023 | Sistema de Gestión de Chatbot</p>
+            <p class="version">Versión 1.0 | Última actualización: <span id="last-update">hoy</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

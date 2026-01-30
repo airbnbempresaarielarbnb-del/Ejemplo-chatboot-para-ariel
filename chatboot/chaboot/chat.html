@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot MCneumaticos - Asistente Virtual</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛞</text></svg>">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header del Chat -->
+        <header class="chat-header">
+            <div class="header-left">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div class="chat-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tire-pressure-warning"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MC<span>neumaticos</span> Chat</h1>
+                        <p class="status"><i class="fas fa-circle online"></i> En línea</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="clear-chat" class="btn-icon" title="Limpiar conversación">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <button id="toggle-theme" class="btn-icon" title="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="user-info" class="btn-icon" title="Información de sesión">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenedor de mensajes -->
+        <div class="chat-messages" id="chat-messages">
+            <!-- Mensajes se cargarán aquí dinámicamente -->
+            <div class="welcome-message">
+                <div class="message bot">
+                    <div class="avatar">
+                        <i class="fas fa-tire"></i>
+                    </div>
+                    <div class="message-content">
+                        <h4>MCneumaticos Bot</h4>
+                        <p>¡Hola! Soy tu asistente virtual de MCneumaticos. Estoy aquí para ayudarte con cualquier pregunta sobre neumáticos: marcas, medidas, precios, mantenimiento y más. ¿En qué puedo asistirte hoy?</p>
+                        <div class="quick-questions">
+                            <p>Puedes preguntarme cosas como:</p>
+                            <button class="quick-question">¿Cuál es la presión correcta para mis neumáticos?</button>
+                            <button class="quick-question">¿Cada cuánto debo rotar los neumáticos?</button>
+                            <button class="quick-question">¿Qué neumático recomiendan para un SUV?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de entrada de mensajes -->
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    placeholder="Escribe tu pregunta sobre neumáticos..." 
+                    autocomplete="off"
+                />
+                <button id="send-btn" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-actions">
+                <button id="voice-btn" class="action-btn" title="Usar voz">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="attach-btn" class="action-btn" title="Adjuntar archivo">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <button id="suggestions-btn" class="action-btn" title="Ver sugerencias">
+                    <i class="fas fa-lightbulb"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sugerencias de preguntas -->
+        <div class="suggestions-container" id="suggestions-container">
+            <h4>Preguntas frecuentes:</h4>
+            <div class="suggestions-grid" id="suggestions-grid">
+                <!-- Las sugerencias se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de información de usuario -->
+    <div class="modal" id="user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tu Sesión</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="session-info">
+                    <div class="info-item">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Cliente #<span id="user-id">001</span></h4>
+                            <p>Cliente registrado en MCneumaticos</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Sesión activa</h4>
+                            <p>Desde: <span id="session-start">hoy</span></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-history"></i>
+                        <div>
+                            <h4>Historial guardado</h4>
+                            <p>Tu conversación se guarda automáticamente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="export-chat" class="btn-secondary">
+                        <i class="fas fa-download"></i> Exportar conversación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
